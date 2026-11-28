@@ -11,7 +11,9 @@ import java.util.*;
  * Uses only Java's built-in HttpServer API (JDK 11+).
  */
 public class StoreServer {
-    private static final int PORT = 8080;
+    private static final int PORT = Integer.parseInt(
+        System.getenv().getOrDefault("PORT","8080")
+        );
     private static final double GST_RATE = 0.05;
 
     private static class Product {

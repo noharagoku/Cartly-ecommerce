@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartly | E-Commerce Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span> cartly<span class="brand-dot">.</span></a>
+    <nav><a class="active" href="#shop">Shop</a><a href="#features">Why Cartly</a></nav>
+    <button class="cart-pill" id="cartJump" aria-label="Go to cart">🛒 <span>Cart</span> <b id="cartCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">THE EVERYDAY EDIT</span>
+        <h1>Good finds.<br><span>Better choices.</span></h1>
+        <p>Discover useful everyday essentials, add your favourites to the cart and get a clear bill in seconds.</p>
+        <a class="primary-link" href="#shop">Explore products <span>→</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-product">🎧</div>
+        <div class="floating-tag tag-top">Everyday essentials</div>
+        <div class="floating-tag tag-bottom">Simple. Smart. Sorted.</div>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><span class="eyebrow">CURATED FOR YOU</span><h2>Popular picks</h2><p>Small upgrades that make a difference.</p></div>
+        <span class="product-count" id="productCount">Loading products…</span>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <div class="loading-card">Loading products from Java server…</div>
+      </div>
+    </section>
+
+    <section class="workspace" id="cart">
+      <div class="cart-panel">
+        <div class="panel-heading"><div><span class="eyebrow">YOUR SELECTION</span><h2>Shopping cart</h2></div><span class="cart-icon">🛍️</span></div>
+        <div id="cartItems" class="cart-items"><div class="empty-state"><span>🛒</span><b>Your cart is waiting</b><p>Add a product to get started.</p></div></div>
+      </div>
+      <aside class="checkout-panel">
+        <span class="eyebrow">CHECKOUT</span><h2>Order summary</h2>
+        <label for="customerName">Customer name</label>
+        <input id="customerName" type="text" placeholder="Enter your name" maxlength="60">
+        <div class="summary-line"><span>Subtotal</span><b id="subtotal">₹0.00</b></div>
+        <div class="summary-line"><span>GST (5%)</span><b id="gst">₹0.00</b></div>
+        <div class="summary-line total-line"><span>Grand total</span><b id="grandTotal">₹0.00</b></div>
+        <button class="checkout-btn" id="generateBill">Generate bill <span>→</span></button>
+        <p class="secure-note">✓ Demo checkout · No real payment is collected</p>
+        <p class="message" id="message" role="status"></p>
+      </aside>
+    </section>
+
+    <section class="features" id="features">
+      <div><span>01</span><b>Easy shopping</b><p>Browse a simple product catalogue.</p></div>
+      <div><span>02</span><b>Clear cart</b><p>Manage quantities before checkout.</p></div>
+      <div><span>03</span><b>Instant bill</b><p>See tax and final amount transparently.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">C</span> cartly<span class="brand-dot">.</span></a><span>Student mini-project · HTML, CSS, JavaScript & Java</span></footer>
+
+  <div class="modal-backdrop hidden" id="billModal">
+    <section class="invoice" aria-labelledby="invoiceTitle">
+      <div class="invoice-top"><div><span class="eyebrow">CARTLY STORE</span><h2 id="invoiceTitle">Your invoice</h2><p>Thank you for shopping with us.</p></div><span class="invoice-check">✓</span></div>
+      <div class="invoice-meta"><div><small>BILLED TO</small><b id="billCustomer">Customer</b></div><div><small>INVOICE</small><b id="invoiceNumber">#CART-0001</b></div></div>
+      <div class="invoice-table-wrap"><table class="invoice-table"><thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead><tbody id="invoiceRows"></tbody></table></div>
+      <div class="invoice-totals"><div><span>Subtotal</span><b id="billSubtotal"></b></div><div><span>GST (5%)</span><b id="billGst"></b></div><div class="invoice-grand"><span>Total paid</span><b id="billTotal"></b></div></div>
+      <div class="invoice-actions"><button class="secondary-btn" id="closeBill">Close</button><button class="checkout-btn" id="printBill">Print invoice ↗</button></div>
+      <p class="invoice-foot">This is a computer-generated demo invoice.</p>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

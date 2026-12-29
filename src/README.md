@@ -1,6 +1,8 @@
 # E-Commerce Cart and Billing System
 
 A beginner-friendly mini project using **HTML, CSS, JavaScript, and Java**.
+## Author
+- Daman
 
 ## Features
 - Product catalogue served by the Java backend
